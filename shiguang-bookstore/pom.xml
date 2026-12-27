@@ -1,0 +1,186 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.shiguang</groupId>
+  <artifactId>shiguang-bookstore</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging><!--声明该模块不生成jar，仅管理中枢-->
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.1</version>  <!-- 和你的 Spring Boot 版本一致 -->
+    <relativePath/>
+  </parent>
+  <modules>
+    <module>bookstore-server</module>
+    <module>bookstore-common</module>
+    <module>bookstore-pojo</module>
+  </modules>
+  <properties>
+    <!-- 以下版本均配套 Spring Boot 4.x（Spring Boot 2.x 时代的版本已全部淘汰） -->
+    <mybatis.plus>3.5.17</mybatis.plus>
+    <lombok>1.18.48</lombok>
+    <fastjson2>2.0.65</fastjson2>
+    <commons.lang3>3.20.0</commons.lang3>
+    <druid>1.2.28</druid>
+    <pagehelper>4.1.1</pagehelper>
+    <aliyun.sdk.oss>3.18.5</aliyun.sdk.oss>
+    <knife4j>4.5.0</knife4j>
+    <jjwt>0.13.0</jjwt>
+    <poi>5.5.1</poi>
+    <jedis>5.2.0</jedis>
+    <junit>6.0.3</junit>
+    <pool>2.13.1</pool>
+    <jackson>2.21.5</jackson>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- 内部模块统一版本管理：依赖方向 server → pojo → common -->
+      <dependency>
+        <groupId>com.shiguang</groupId>
+        <artifactId>bookstore-common</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.shiguang</groupId>
+        <artifactId>bookstore-pojo</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+
+      <!-- MyBatis-Plus：Spring Boot 4 专用 starter（3.5.13 起提供），内含 mybatis 核心，
+           与 mybatis-spring-boot-starter 二选一，不可并存（会产生自动配置冲突） -->
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+        <version>${mybatis.plus}</version>
+      </dependency>
+
+      <!-- 3.5.9 起 PaginationInnerInterceptor 等基于 JSqlParser 的内置拦截器拆分为独立模块，
+           分页/防全表更新删除/多租户等功能需显式引入此构件 -->
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-jsqlparser</artifactId>
+        <version>${mybatis.plus}</version>
+      </dependency>
+
+      <!-- pojo 模块实体注解（@TableName/@TableId 等），3.5.9 起拆分为独立构件 -->
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-annotation</artifactId>
+        <version>${mybatis.plus}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>${lombok}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.alibaba.fastjson2</groupId>
+        <artifactId>fastjson2</artifactId>
+        <version>${fastjson2}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>${commons.lang3}</version>
+      </dependency>
+
+      <!-- Spring Boot 4.x 专用 Druid starter（2.x 时代的 druid-spring-boot-starter 已废弃） -->
+      <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>druid-spring-boot-4-starter</artifactId>
+        <version>${druid}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.github.pagehelper</groupId>
+        <artifactId>pagehelper-spring-boot-starter</artifactId>
+        <version>${pagehelper}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.github.xiaoymin</groupId>
+        <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+        <version>${knife4j}</version>
+      </dependency>
+
+      <!-- jjwt 0.13.x 拆分为 api / impl / jackson 三个构件 -->
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-api</artifactId>
+        <version>${jjwt}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-impl</artifactId>
+        <version>${jjwt}</version>
+        <scope>runtime</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-jackson</artifactId>
+        <version>${jjwt}</version>
+        <scope>runtime</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>com.aliyun.oss</groupId>
+        <artifactId>aliyun-sdk-oss</artifactId>
+        <version>${aliyun.sdk.oss}</version>
+      </dependency>
+
+      <!-- poi -->
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>${poi}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>${poi}</version>
+      </dependency>
+      <!--微信支付-->
+      <dependency>
+        <groupId>com.github.wechatpay-apiv3</groupId>
+        <artifactId>wechatpay-apache-httpclient</artifactId>
+        <version>0.4.8</version>
+      </dependency>
+
+      <!-- Jedis（Spring Data Redis 使用 Jedis 作为客户端） -->
+      <dependency>
+        <groupId>redis.clients</groupId>
+        <artifactId>jedis</artifactId>
+        <version>${jedis}</version>
+      </dependency>
+
+      <!--单元测试-->
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>${junit}</version>
+        <scope>test</scope>
+      </dependency>
+
+      <!-- common-pool -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-pool2</artifactId>
+        <version>${pool}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson}</version>
+      </dependency>
+
+    </dependencies>
+  </dependencyManagement>
+</project>

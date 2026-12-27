@@ -1,0 +1,21 @@
+// 主题与中台密度变量（由 vite additionalData 自动 @use 注入到每个 scss 文件）
+
+// ECharts 主题色
+$chart-color-1: #5b8ff9;
+$chart-color-2: #5ad8a6;
+$chart-color-3: #5d7092;
+$chart-color-4: #f6bd16;
+$chart-color-5: #e8684a;
+$chart-color-6: #6dc8ec;
+$chart-colors: $chart-color-1, $chart-color-2, $chart-color-3, $chart-color-4,
+  $chart-color-5, $chart-color-6;
+
+// 中台密度变量
+$admin-density: compact;
+$admin-sidebar-width: 220px;
+$admin-sidebar-collapsed-width: 64px;
+$admin-header-height: 56px;
+$admin-content-padding: 16px;
+$admin-bg-color: #f5f7fa;
+$admin-border-color: #ebeef5;
+$admin-text-color: #303133;

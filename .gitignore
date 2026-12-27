@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+data/
+tmp/
+uploads/
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+docs/项目总览与面试准备.md

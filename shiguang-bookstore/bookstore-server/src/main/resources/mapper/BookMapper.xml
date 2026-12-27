@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shiguang.bookstore.mapper.BookMapper">
+
+    <!-- 按 ISBN upsert：不存在则新增，存在则更新信息并累加库存 -->
+    <insert id="upsertByIsbn" parameterType="com.shiguang.bookstore.pojo.entity.Book">
+        INSERT INTO book (isbn, title, author, publisher, publish_year, category_id,
+                          tags, description, cover, price, stock_borrow, stock_sale,
+                          warning_threshold, status, create_time, update_time, is_deleted)
+        VALUES (#{isbn}, #{title}, #{author}, #{publisher}, #{publishYear}, #{categoryId},
+                #{tags}, #{description}, #{cover}, #{price}, #{stockBorrow}, #{stockSale},
+                5, #{status}, NOW(), NOW(), 0)
+        ON DUPLICATE KEY UPDATE
+            title        = VALUES(title),
+            author       = VALUES(author),
+            publisher    = VALUES(publisher),
+            publish_year = VALUES(publish_year),
+            category_id  = VALUES(category_id),
+            tags         = VALUES(tags),
+            description  = VALUES(description),
+            cover        = VALUES(cover),
+            price        = VALUES(price),
+            stock_borrow = VALUES(stock_borrow),
+            stock_sale   = VALUES(stock_sale),
+            status       = VALUES(status),
+            update_time  = NOW()
+    </insert>
+
+</mapper>

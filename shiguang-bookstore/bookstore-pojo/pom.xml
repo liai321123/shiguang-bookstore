@@ -1,0 +1,38 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.shiguang</groupId>
+        <artifactId>shiguang-bookstore</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>bookstore-pojo</artifactId>
+    <packaging>jar</packaging>
+
+    <name>bookstore-pojo</name>
+    <description>数据模型模块：entity/dto/vo/query/enums（TDD §4.1），不含业务逻辑</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- pojo → common（依赖方向 TDD §4.1） -->
+        <dependency>
+            <groupId>com.shiguang</groupId>
+            <artifactId>bookstore-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- 实体类注解（@TableName/@TableId 等），仅注解无运行时逻辑 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-annotation</artifactId>
+        </dependency>
+    </dependencies>
+</project>

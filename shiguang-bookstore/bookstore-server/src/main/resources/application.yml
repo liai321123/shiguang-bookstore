@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shiguang-bookstore
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/shiguang_mall?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  # 封面图片上传大小限制（Spring Boot 默认 1MB，图片轻松超限）
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.shiguang.bookstore.pojo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# JWT 配置（TDD §4.7：HS256，有效期 7 天）
+jwt:
+  # 密钥必须 >= 32 字节；生产环境通过环境变量 JWT_SECRET 注入，切勿提交真实密钥
+  secret: ${JWT_SECRET:shiguang-bookstore-dev-secret-key-2026-change-me}
+  expire-days: 7
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# Redis 配置（Jedis 连接池）
+spring.data.redis:
+  host: localhost
+  port: 6379
+  password:  # 无密码时留空或删除此行
+  database: 0
+  jedis:
+    pool:
+      max-active: 8     # 最大连接数
+      max-idle: 8       # 最大空闲连接
+      min-idle: 0       # 最小空闲连接
+      max-wait: -1ms    # 连接池耗尽时最大等待时间（-1 表示无限等待）
+  timeout: 3000ms       # 连接超时时间
+
+# 封面上传落盘目录：运行时可写的外部目录（重新编译不丢、jar 包也能写）。
+# 相对路径基于后端工作目录解析，生产环境改成绝对路径即可
+app:
+  cover-dir: ./uploads/covers
